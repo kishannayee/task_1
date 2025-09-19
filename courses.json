@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Introduction to Machine Learning",
+    "description": "Learn the basics of machine learning algorithms and applications.",
+    "instructor": "Dr. Alice Johnson",
+    "duration": "8 weeks",
+    "level": "Beginner",
+    "topics": ["Supervised Learning", "Unsupervised Learning", "Neural Networks"]
+  },
+  {
+    "id": 2,
+    "title": "Advanced Data Structures",
+    "description": "Deep dive into complex data structures and their implementations.",
+    "instructor": "Prof. Bob Smith",
+    "duration": "10 weeks",
+    "level": "Advanced",
+    "topics": ["Trees", "Graphs", "Hash Tables", "Dynamic Programming"]
+  },
+  {
+    "id": 3,
+    "title": "Web Development with React",
+    "description": "Build modern web applications using React framework.",
+    "instructor": "Ms. Carol Lee",
+    "duration": "6 weeks",
+    "level": "Intermediate",
+    "topics": ["Components", "State Management", "Routing", "API Integration"]
+  },
+  {
+    "id": 4,
+    "title": "Database Design and SQL",
+    "description": "Master database design principles and SQL querying.",
+    "instructor": "Dr. David Kim",
+    "duration": "7 weeks",
+    "level": "Beginner",
+    "topics": ["Normalization", "Joins", "Indexes", "Transactions"]
+  },
+  {
+    "id": 5,
+    "title": "Cybersecurity Fundamentals",
+    "description": "Understand the basics of cybersecurity and threat prevention.",
+    "instructor": "Mr. Eve Garcia",
+    "duration": "9 weeks",
+    "level": "Intermediate",
+    "topics": ["Encryption", "Firewalls", "Ethical Hacking", "Risk Assessment"]
+  }
+]

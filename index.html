@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered LMS Search Prototype</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 20px;
+        }
+        .course {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .course h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI-Powered LMS Search Prototype</h1>
+    <div class="search-container">
+        <input type="text" id="searchQuery" placeholder="Enter your search query (e.g., 'machine learning for beginners')">
+        <button onclick="performSearch()">Search</button>
+    </div>
+    <div id="results" class="results"></div>
+
+    <script>
+        async function performSearch() {
+            const query = document.getElementById('searchQuery').value;
+            if (!query.trim()) {
+                alert('Please enter a search query');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p>Searching...</p>';
+
+            try {
+                const response = await fetch('http://localhost:3000/search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(data.results);
+                } else {
+                    resultsDiv.innerHTML = `<p>Error: ${data.error}</p>`;
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+
+        function displayResults(courses) {
+            const resultsDiv = document.getElementById('results');
+            if (courses.length === 0) {
+                resultsDiv.innerHTML = '<p>No courses found matching your query.</p>';
+                return;
+            }
+
+            let html = '<h2>Search Results:</h2>';
+            courses.forEach(course => {
+                html += `
+                    <div class="course">
+                        <h3>${course.title}</h3>
+                        <p><strong>Description:</strong> ${course.description}</p>
+                        <p><strong>Instructor:</strong> ${course.instructor}</p>
+                        <p><strong>Duration:</strong> ${course.duration}</p>
+                        <p><strong>Level:</strong> ${course.level}</p>
+                        <p><strong>Topics:</strong> ${course.topics.join(', ')}</p>
+                    </div>
+                `;
+            });
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
